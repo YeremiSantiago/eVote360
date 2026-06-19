@@ -38,4 +38,3 @@ Desarrollar una aplicación que permita:
 - Base de datos: Relacional o NoSQL  
 - Control de versiones: Git & GitHub  
 
----****
