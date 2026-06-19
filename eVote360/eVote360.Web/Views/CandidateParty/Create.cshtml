@@ -1,0 +1,173 @@
+﻿@model CreateCandidatePartyViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Asignar Candidato a Puesto";
+
+  
+    var candidateItems = ViewBag.CandidatesSelectList as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var candidateCount = (ViewBag.CandidatesCount as int?) ?? (Model.AvailableCandidates?.Count ?? candidateItems.Count());
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Asignar Candidato a Puesto Electivo</h2>
+                </div>
+                <div class="card-body">
+                    <form id="candidatePartyForm" asp-controller="CandidateParty" asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        @if (TempData["DebugMessage"] != null)
+                        {
+                            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                <strong>Debug:</strong> @TempData["DebugMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        }
+
+                        @if (User.IsInRole("PoliticalLeader") || User.IsInRole("Dirigente"))
+                        {
+                            <input type="hidden" asp-for="PartyId" />
+                            <div class="mb-3">
+                                <label asp-for="PartyName" class="form-label">Partido Político</label>
+                                <input asp-for="PartyName" class="form-control" readonly />
+                                <span asp-validation-for="PartyName" class="text-danger"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <label asp-for="PartyId" class="form-label">Partido Político</label>
+                                <select asp-for="PartyId" class="form-select"
+                                        asp-items="@(new SelectList(Model.AvailableParties ?? new List<eVote360.Application.DropDownItem>(), "Id", "Name"))">
+                                    <option value="">-- Seleccione un partido --</option>
+                                </select>
+                                <span asp-validation-for="PartyId" class="text-danger"></span>
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="CandidateId" class="form-label">Candidato</label>
+
+                            @if (candidateItems == null || !candidateItems.Any())
+                            {
+                                <select asp-for="CandidateId" class="form-select" disabled>
+                                    <option value="">-- No hay candidatos disponibles --</option>
+                                </select>
+                                <div class="alert alert-warning mt-2">
+                                    <strong>No se encontraron candidatos disponibles.</strong><br />
+                                    • Verifique que hay candidatos activos sin puesto asignado en su partido<br />
+                                    • O candidatos de partidos aliados con puestos asignados
+                                </div>
+                            }
+                            else
+                            {
+                                <select asp-for="CandidateId" class="form-select" id="candidateSelect">
+                                    <option value="">-- Seleccione un candidato --</option>
+                                    @{
+                                       
+                                        var grouped = candidateItems.GroupBy(i => i.Group?.Name ?? "");
+                                        foreach (var grp in grouped)
+                                        {
+                                            if (!string.IsNullOrEmpty(grp.Key))
+                                            {
+                                                <optgroup label="@grp.Key">
+                                                    @foreach (var item in grp)
+                                                    {
+                                                        <option value="@item.Value">@item.Text</option>
+                                                    }
+                                                </optgroup>
+                                            }
+                                            else
+                                            {
+                                                foreach (var item in grp)
+                                                {
+                                                    <option value="@item.Value">@item.Text</option>
+                                                }
+                                            }
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="CandidateId" class="text-danger"></span>
+                                <div class="text-muted small mt-1">
+                                    Candidatos propios sin puesto asignado y candidatos de partidos aliados disponibles
+                                </div>
+                            }
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PositionId" class="form-label">Puesto Electivo</label>
+                            @if (Model.AvailablePositions == null || !Model.AvailablePositions.Any())
+                            {
+                                <select asp-for="PositionId" class="form-select" disabled>
+                                    <option value="">-- No hay puestos disponibles --</option>
+                                </select>
+                                <div class="text-muted small mt-1">No hay puestos activos disponibles para asignación en este partido.</div>
+                            }
+                            else
+                            {
+                                <select asp-for="PositionId" class="form-select"
+                                        asp-items="@(new SelectList(Model.AvailablePositions, "Id", "Name"))">
+                                    <option value="">-- Seleccione un puesto --</option>
+                                </select>
+                                <span asp-validation-for="PositionId" class="text-danger"></span>
+                            }
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Volver al listado
+                            </a>
+                            <button type="submit" id="btnSave" class="btn btn-primary" 
+                                    @(((Model.AvailableCandidates?.Any() != true) || (Model.AvailablePositions?.Any() != true)) ? "disabled" : "")>
+                                <i class="bi bi-save"></i> Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+    (function(){
+       
+        const form = document.getElementById('candidatePartyForm');
+        const btn = document.getElementById('btnSave');
+
+        if (!form) {
+            console.error('DEBUG: No se encontró el formulario CandidateParty (id=candidatePartyForm).');
+            return;
+        }
+
+        form.addEventListener('submit', function (e) {
+            try {
+                const fd = new FormData(form);
+                const payload = {};
+                for (const [k, v] of fd.entries()) payload[k] = v;
+                console.log('DEBUG: Form data captured:', payload);
+            } catch (err) {
+                console.error('DEBUG: Error processing form data:', err);
+            }
+        });
+
+        if (btn) {
+            btn.addEventListener('click', function (e) {
+                if (btn.disabled) {
+                    e.preventDefault();
+                    return;
+                }
+            });
+        }
+    })();
+    </script>
+}

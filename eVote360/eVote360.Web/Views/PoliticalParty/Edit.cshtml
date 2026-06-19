@@ -1,0 +1,113 @@
+﻿@model EditPoliticalPartyViewModel
+
+@{
+    ViewData["Title"] = "Editar Partido Político";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-warning">
+            <h1 class="card-title">Editar Partido Político</h1>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ActiveState" />
+                <input type="hidden" asp-for="CurrentLogoUrl" />
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Acronym" class="form-label"></label>
+                            <input asp-for="Acronym" class="form-control" />
+                            <span asp-validation-for="Acronym" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                    <small class="form-text text-muted">Este campo es opcional.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Logo Actual</label>
+                    <div>
+                        @if (!string.IsNullOrEmpty(Model.CurrentLogoUrl))
+                        {
+                            <img src="@Model.CurrentLogoUrl" alt="Logo Actual" style="max-height: 100px; max-width: 200px;" class="img-thumbnail" />
+                        }
+                        else
+                        {
+                            <p class="text-muted">No hay logo</p>
+                        }
+                    </div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input asp-for="ChangeLogo" class="form-check-input" id="changeLogo" />
+                    <label asp-for="ChangeLogo" class="form-check-label"></label>
+                </div>
+
+                <div class="mb-3" id="logoUploadSection" style="display: none;">
+                    <label asp-for="NewLogo" class="form-label"></label>
+                    <input asp-for="NewLogo" class="form-control" type="file" accept="image/*" />
+                    <span asp-validation-for="NewLogo" class="text-danger"></span>
+                    <small class="form-text text-muted">Formatos aceptados: jpg, png, gif. Máximo 2MB.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Estado Actual</label>
+                    <div>
+                        @if (Model.ActiveState)
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactivo</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function() {
+            // Mostrar/ocultar sección de carga de logo
+            $('#changeLogo').change(function() {
+                if ($(this).is(':checked')) {
+                    $('#logoUploadSection').show();
+                } else {
+                    $('#logoUploadSection').hide();
+                }
+            });
+        });
+    </script>
+}

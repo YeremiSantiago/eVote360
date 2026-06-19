@@ -1,0 +1,52 @@
+﻿@model LeaderPartyAssignmentViewModel
+
+@{
+    ViewData["Title"] = "Eliminar Asignación";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h1 class="card-title">
+                <i class="bi bi-exclamation-triangle"></i> Eliminar Asignación de Dirigente
+            </h1>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h4 class="alert-heading">¡Confirmación!</h4>
+                <p>¿Está seguro que desea desvincular este dirigente político de este partido?</p>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    Detalles de la asignación
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UserFullName):</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.UserFullName)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PartyName):</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.PartyName) (@Html.DisplayFor(model => model.PartyAcronym))</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AssignmentDate):</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.AssignmentDate)</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-lg"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Confirmar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

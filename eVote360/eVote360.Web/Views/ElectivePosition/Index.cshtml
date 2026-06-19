@@ -1,0 +1,133 @@
+﻿@model IEnumerable<ElectivePositionViewModel>
+
+@{
+    ViewData["Title"] = "Puestos Electivos";
+    var hasActiveElection = ViewBag.HasActiveElection ?? false;
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h1 class="card-title">Mantenimiento de Puestos Electivos</h1>
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (hasActiveElection)
+            {
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    No se pueden realizar modificaciones mientras hay una elección activa.
+                </div>
+            }
+
+            <div class="mb-3">
+                <button class="btn btn-primary" @(hasActiveElection ? "disabled" : "") 
+                        @(hasActiveElection ? "disabled" : "") 
+                        onclick="@(hasActiveElection ? "return false;" : $"window.location.href='{Url.Action("Create")}'")">
+                    <i class="bi bi-plus-circle"></i> Crear Nuevo Puesto
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                                <td>
+                                    @if (item.ActiveState)
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        @if (hasActiveElection)
+                                        {
+                                            <button class="btn btn-sm btn-warning disabled" disabled>
+                                                <i class="bi bi-pencil-fill"></i> Editar
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                                <i class="bi bi-pencil-fill"></i> Editar
+                                            </a>
+                                        }
+
+                                        @if (hasActiveElection)
+                                        {
+                                            @if (item.ActiveState)
+                                            {
+                                                <button class="btn btn-sm btn-danger disabled" disabled>
+                                                    <i class="bi bi-x-circle"></i> Desactivar
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-sm btn-success disabled" disabled>
+                                                    <i class="bi bi-check-circle"></i> Activar
+                                                </button>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if (item.ActiveState)
+                                            {
+                                                <a asp-action="ChangeStatus" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-x-circle"></i> Desactivar
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="ChangeStatus" asp-route-id="@item.Id" class="btn btn-sm btn-success">
+                                                    <i class="bi bi-check-circle"></i> Activar
+                                                </a>
+                                            }
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                @if (!Model.Any())
+                {
+                    <div class="alert alert-info text-center">
+                        No hay puestos electivos registrados.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

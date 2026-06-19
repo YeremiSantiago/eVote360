@@ -1,0 +1,64 @@
+﻿@model eVote360.Application.ViewModels.Election.ElectionActionViewModel
+
+@{
+    ViewData["Title"] = "Finalizar Elección";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-warning text-white">
+            <h1 class="card-title">Finalizar Elección</h1>
+        </div>
+        <div class="card-body">
+          
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="alert alert-warning">
+                <h4>¿Está seguro que desea finalizar esta elección?</h4>
+                <hr />
+                <p><strong>Elección:</strong> @(!string.IsNullOrEmpty(Model.Name) ? Model.Name : "Sin nombre")</p>
+                <p><strong>Fecha:</strong> @(Model.Date == default ? "No definida" : Model.Date.ToString("dd/MM/yyyy"))</p>
+                <p><strong>Puestos disputados:</strong> @Model.TotalPositions</p>
+
+                @if (ViewBag.TotalVotes != null)
+                {
+                    <p><strong>Total de votos emitidos:</strong> @ViewBag.TotalVotes</p>
+                }
+                @if (ViewBag.TotalVoters != null)
+                {
+                    <p><strong>Total de votantes:</strong> @ViewBag.TotalVoters</p>
+                }
+            </div>
+
+            <form asp-action="CompleteConfirmed" asp-controller="Election" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+
+              
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="Name" type="hidden" />
+                <input asp-for="Description" type="hidden" />
+                <input asp-for="Date" type="hidden" />
+                <input asp-for="TotalPositions" type="hidden" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="Comment" class="form-label">Comentario final (opcional)</label>
+                    <textarea asp-for="Comment" class="form-control" rows="3" placeholder="Ingrese un comentario..."></textarea>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" asp-controller="Election" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-check-circle"></i> Finalizar Elección
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

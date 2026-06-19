@@ -1,0 +1,58 @@
+﻿@model eVote360.Application.ViewModels.Voting.IdentityValidationViewModel
+
+@{
+    ViewData["Title"] = "Validación de Identidad";
+    Layout = "_ElectorLayout";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Validación de Identidad</h3>
+                </div>
+                <div class="card-body">
+                    <p class="mb-4">Para continuar con el proceso de votación, necesitamos verificar su identidad. Por favor, suba una foto de su documento de identidad.</p>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle"></i> Instrucciones importantes:</h6>
+                        <ul class="mb-0">
+                            <li>Asegúrese de que solo se visualice la <strong>parte frontal</strong> de la cédula</li>
+                            <li>La foto debe ser de <strong>buena calidad</strong> y estar <strong>bien iluminada</strong></li>
+                            <li>Todos los datos deben ser <strong>legibles</strong></li>
+                        </ul>
+                    </div>
+
+                    <form asp-controller="Voting" asp-action="IdentityValidation" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="CitizenId" />
+                        <input type="hidden" asp-for="ElectionId" />
+                        <input type="hidden" asp-for="IdCardNumber" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="IdCardImage" class="form-label">Foto de su Documento de Identidad *</label>
+                            <input type="file" asp-for="IdCardImage" class="form-control" accept="image/*" capture="camera" />
+                            <span asp-validation-for="IdCardImage" class="text-danger"></span>
+                            <small class="form-text text-muted">Tome una foto clara de su documento de identidad. Asegúrese de que todos los datos sean legibles.</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-camera"></i> Continuar con Validación
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,152 @@
+﻿@model eVote360.Application.ViewModels.Voting.CandidatesViewModel
+
+@{
+    ViewData["Title"] = "Candidatos";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Seleccione un Candidato</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Voting" asp-action="Vote" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="CitizenId" />
+                        <input type="hidden" asp-for="ElectionId" />
+                        <input type="hidden" asp-for="ElectionPositionId" />
+
+                        <div class="mb-4">
+                            <p>Seleccione un candidato para votar:</p>
+                        </div>
+
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                            @foreach (var candidate in Model.Candidates)
+                            {
+                                <div class="col">
+                                    <div class="card h-100">
+                                        @if (!string.IsNullOrEmpty(candidate.CandidatePhoto))
+                                        {
+                                            <img src="@Url.Content("~/" + (candidate.CandidatePhoto ?? "").TrimStart('/'))"
+                                                 class="card-img-top candidate-photo"
+                                                 alt="Foto del candidato"
+                                                 onerror="this.onerror=null; this.src='@Url.Content("~/images/default-candidate.png")'; this.alt='Imagen no disponible';" />
+                                        }
+                                        else
+                                        {
+                                            <div class="card-img-top candidate-photo-placeholder text-center">
+                                                <i class="bi bi-person-fill" style="font-size: 5rem; color: #6c757d;"></i>
+                                            </div>
+                                        }
+                                        <div class="card-body">
+                                            <h5 class="card-title">@candidate.CandidateName</h5>
+                                            <div class="d-flex align-items-center mb-3">
+                                                @if (!string.IsNullOrEmpty(candidate.PartyLogo))
+                                                {
+                                                    <img src="@Url.Content("~/" + (candidate.PartyLogo ?? "").TrimStart('/'))"
+                                                         alt="Logo del partido"
+                                                         class="party-logo me-2"
+                                                         onerror="this.onerror=null; this.src='@Url.Content("~/images/default-party.png")'; this.alt='Logo no disponible';" />
+                                                }
+                                                <span class="badge bg-secondary">@candidate.PartyName (@candidate.PartyAcronym)</span>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="SelectedCandidateId"
+                                                       id="candidate-@candidate.ElectionCandidateId" value="@candidate.ElectionCandidateId"
+                                                       onclick="document.getElementById('voteNone').checked = false;">
+                                                <label class="form-check-label" for="candidate-@candidate.ElectionCandidateId">
+                                                    Seleccionar
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-img-top none-option-placeholder text-center">
+                                        <i class="bi bi-x-circle" style="font-size: 5rem; color: #dc3545;"></i>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">Ninguno</h5>
+                                        <p class="card-text">Seleccione esta opción si no desea votar por ningún candidato.</p>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="voteNone" name="VoteNone" value="true"
+                                                   onclick="uncheckAllCandidates()">
+                                            <label class="form-check-label" for="voteNone">
+                                                Votar por ninguno
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">Emitir Voto</button>
+                            <a asp-controller="Voting" asp-action="Positions" class="btn btn-outline-secondary">Volver a la lista de puestos</a>
+                        </div>
+                    </form>
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger mt-3">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .candidate-photo, .candidate-photo-placeholder, .none-option-placeholder {
+        height: 200px;
+        object-fit: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem 0.375rem 0 0;
+    }
+
+    .party-logo {
+        height: 30px;
+        max-width: 50px;
+        object-fit: contain;
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 2px;
+        background-color: white;
+    }
+
+    .card {
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function uncheckAllCandidates() {
+            if (document.getElementById('voteNone').checked) {
+                var candidates = document.getElementsByName('SelectedCandidateId');
+                for (var i = 0; i < candidates.length; i++) {
+                    candidates[i].checked = false;
+                }
+            }
+        }
+    </script>
+}

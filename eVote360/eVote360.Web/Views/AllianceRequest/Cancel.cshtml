@@ -1,0 +1,59 @@
+﻿@model AllianceRequestViewModel
+
+@{
+    ViewData["Title"] = "Cancelar Solicitud de Alianza";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h1 class="card-title">
+                <i class="bi bi-x-circle"></i>
+                Cancelar Solicitud de Alianza
+            </h1>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h4 class="alert-heading">¡Confirmación!</h4>
+                <p>¿Está seguro que desea cancelar esta solicitud de alianza?</p>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    Detalles de la solicitud
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Partido Solicitante:</dt>
+                        <dd class="col-sm-8">@Model.RequestingPartyName (@Model.RequestingPartyAcronym)</dd>
+
+                        <dt class="col-sm-4">Partido Solicitado:</dt>
+                        <dd class="col-sm-8">@Model.RequestedPartyName (@Model.RequestedPartyAcronym)</dd>
+
+                        <dt class="col-sm-4">Fecha de Solicitud:</dt>
+                        <dd class="col-sm-8">@Model.RequestDate.ToString("dd/MM/yyyy")</dd>
+
+                        @if (!string.IsNullOrEmpty(Model.Comments))
+                        {
+                            <dt class="col-sm-4">Comentarios:</dt>
+                            <dd class="col-sm-8">@Model.Comments</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="Cancel" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-x-circle"></i> Confirmar Cancelación
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

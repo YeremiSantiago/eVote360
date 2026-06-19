@@ -1,0 +1,95 @@
+﻿@model eVote360.Application.ViewModels.Voting.PositionsViewModel
+
+@{
+    ViewData["Title"] = "Puestos Disponibles";
+    Layout = "_ElectorLayout";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Seleccione un Puesto para Votar</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success mb-4">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger mb-4">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    @if (Model.Positions.Any())
+                    {
+                        <p class="mb-4">A continuación se muestran los puestos disponibles para votar:</p>
+
+                        <div class="list-group">
+                            @foreach (var position in Model.Positions)
+                            {
+                                <a asp-controller="Voting" asp-action="Candidates" asp-route-id="@position.ElectionPositionId"
+                                   class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h5 class="mb-1">@position.Name</h5>
+                                        <span class="badge bg-primary rounded-pill">@position.TotalCandidates candidatos</span>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(position.Description))
+                                    {
+                                        <p class="mb-1">@position.Description</p>
+                                    }
+                                </a>
+                            }
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="button" class="btn btn-success" onclick="checkCompletionAndFinish()">
+                                Finalizar Proceso de Votación
+                            </button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success">
+                            <p class="mb-0">Ha completado su proceso de votación en todos los puestos disponibles.</p>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <a asp-controller="Voting" asp-action="VotingComplete" class="btn btn-success">
+                                Confirmar Finalización
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function checkCompletionAndFinish() {
+           
+            @if (Model.Positions.Any())
+            {
+                <text>
+                var remainingPositions = [@Html.Raw(string.Join(",", Model.Positions.Select(p => "'" + p.Name + "'")))];
+                var message = "Aún falta seleccionar candidato para los siguientes puestos: " + remainingPositions.join(", ");
+                alert(message);
+                </text>
+            }
+            else
+            {
+                <text>
+                window.location.href = '@Url.Action("VotingComplete", "Voting")';
+                </text>
+            }
+        }
+    </script>
+}

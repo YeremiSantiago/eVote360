@@ -1,0 +1,94 @@
+﻿@model CandidateViewModel
+
+@{
+    ViewData["Title"] = Model.ActiveState ? "Desactivar Candidato" : "Activar Candidato";
+    var action = Model.ActiveState ? "Desactivar" : "Activar";
+    var cardHeaderClass = Model.ActiveState ? "bg-danger" : "bg-success";
+    var btnClass = Model.ActiveState ? "btn-danger" : "btn-success";
+    var iconClass = Model.ActiveState ? "bi-x-circle" : "bi-check-circle";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header @cardHeaderClass text-white">
+            <h2 class="mb-0">@action Candidato</h2>
+        </div>
+
+        <div class="card-body">
+            <div class="alert alert-warning mb-4">
+                <h5 class="alert-heading">¿Está seguro que desea @action.ToLower() este candidato?</h5>
+                <p>Esta acción @(Model.ActiveState ? "desactivará" : "activará") al candidato "@Model.FullName".</p>
+
+                @if (Model.ActiveState)
+                {
+                    <p>Al desactivar el candidato, este no estará disponible para ser asignado a puestos electivos ni podrá participar en elecciones.</p>
+                }
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                    {
+                        <img src="@Url.Content($"~/{Model.PhotoUrl.Replace("\\", "/")}")" alt="Foto de @Model.FullName" class="img-thumbnail rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center mx-auto" style="width: 150px; height: 150px;">
+                            <i class="bi bi-person fs-1"></i>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-4">Nombre:</dt>
+                        <dd class="col-sm-8">@Model.FirstName</dd>
+
+                        <dt class="col-sm-4">Apellido:</dt>
+                        <dd class="col-sm-8">@Model.LastName</dd>
+
+                        <dt class="col-sm-4">Puesto Electivo:</dt>
+                        <dd class="col-sm-8">
+                            @if (string.IsNullOrEmpty(Model.PositionName))
+                            {
+                                <span class="badge bg-warning text-dark">Sin puesto asociado</span>
+                            }
+                            else
+                            {
+                                @Model.PositionName
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4">Estado Actual:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.ActiveState)
+                            {
+                                <span class="badge bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactivo</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="ChangeStatus" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="activeState" value="@(Model.ActiveState ? "false" : "true")" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x"></i> Cancelar
+                    </a>
+
+                    <button type="submit" class="btn @btnClass">
+                        <i class="bi @iconClass"></i> @action Candidato
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+﻿@model RespondAllianceRequestViewModel
+
+@{
+    ViewData["Title"] = "Responder Solicitud de Alianza";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h1 class="card-title">Responder Solicitud de Alianza</h1>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info mb-4">
+                <h5 class="alert-heading">Detalles de la Solicitud</h5>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Partido Solicitante:</dt>
+                    <dd class="col-sm-8">@Model.RequestingPartyName</dd>
+
+                    <dt class="col-sm-4">Partido Solicitado:</dt>
+                    <dd class="col-sm-8">@Model.RequestedPartyName</dd>
+
+                    <dt class="col-sm-4">Fecha de Solicitud:</dt>
+                    <dd class="col-sm-8">@Model.RequestDate.ToString("dd/MM/yyyy")</dd>
+
+                    @if (!string.IsNullOrEmpty(Model.OriginalComments))
+                    {
+                        <dt class="col-sm-4">Comentarios:</dt>
+                        <dd class="col-sm-8">@Model.OriginalComments</dd>
+                    }
+                </dl>
+            </div>
+
+            <form asp-action="Respond">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Response" class="form-label"></label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input asp-for="Response" class="form-check-input" type="radio" value="@eVote360.Domain.Common.Enums.StateAlliance.Accepted" id="responseAccept">
+                                <label class="form-check-label" for="responseAccept">
+                                    <span class="text-success">Aceptar</span> - Establecer alianza con este partido
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input asp-for="Response" class="form-check-input" type="radio" value="@eVote360.Domain.Common.Enums.StateAlliance.Rejected" id="responseReject">
+                                <label class="form-check-label" for="responseReject">
+                                    <span class="text-danger">Rechazar</span> - No establecer alianza
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Response" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ResponseComments" class="form-label"></label>
+                    <textarea asp-for="ResponseComments" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="ResponseComments" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i> Enviar Respuesta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

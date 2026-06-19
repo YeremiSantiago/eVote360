@@ -1,0 +1,82 @@
+# =========================
+# SISTEMA
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# VARIABLES DE ENTORNO
+# =========================
+.env
+.env.local
+.env.development
+.env.production
+
+# =========================
+# NODE / FRONTEND
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+dist/
+build/
+.out/
+.next/
+.cache/
+
+# =========================
+# BACKEND (GENÉRICO)
+# =========================
+bin/
+obj/
+target/
+logs/
+*.log
+
+# =========================
+# BASE DE DATOS
+# =========================
+*.sqlite
+*.db
+*.db-journal
+
+# =========================
+# IDEs Y EDITORES
+# =========================
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+
+# =========================
+# TESTING / COVERAGE
+# =========================
+coverage/
+reports/
+
+# =========================
+# ARCHIVOS TEMPORALES
+# =========================
+tmp/
+temp/
+*.tmp
+*.bak
+
+# =========================
+# ARCHIVOS DE DEPLOY
+# =========================
+.vercel/
+.netlify/
+.firebase/
+
+# =========================
+# SECRETOS / CLAVES
+# =========================
+*.key
+*.pem
+secrets/

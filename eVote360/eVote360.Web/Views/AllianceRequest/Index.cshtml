@@ -1,0 +1,219 @@
+﻿@using eVote360.Domain.Common.Enums
+@model IEnumerable<AllianceRequestViewModel>
+
+@{
+    ViewData["Title"] = "Alianzas Políticas";
+    var hasActiveElection = ViewBag.HasActiveElection ?? false;
+    var currentPartyId = ViewBag.CurrentPartyId ?? 0;
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h1 class="card-title">Alianzas Políticas</h1>
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            
+            <div class="card mb-4">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Solicitudes Pendientes de Responder</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Partido Solicitante</th>
+                                    <th>Fecha de Solicitud</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Where(a => a.StateAlliance == StateAlliance.Pending && a.IsRequested))
+                                {
+                                    <tr>
+                                        <td>@item.RequestingPartyName (@item.RequestingPartyAcronym)</td>
+                                        <td>@item.RequestDate.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            @if (hasActiveElection)
+                                            {
+                                                <button class="btn btn-sm btn-success disabled" disabled>Aceptar</button>
+                                                <button class="btn btn-sm btn-danger disabled" disabled>Rechazar</button>
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="Confirm" asp-route-id="@item.Id" asp-route-response="Accepted" class="btn btn-sm btn-success">
+                                                    <i class="bi bi-check-circle"></i> Aceptar
+                                                </a>
+                                                <a asp-action="Confirm" asp-route-id="@item.Id" asp-route-response="Rejected" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-x-circle"></i> Rechazar
+                                                </a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                                @if (!Model.Any(a => a.StateAlliance == StateAlliance.Pending && a.IsRequested))
+                                {
+                                    <tr>
+                                        <td colspan="3" class="text-center">
+                                            <em>No hay solicitudes pendientes de responder</em>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+          
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Solicitudes Enviadas</h5>
+                        @if (hasActiveElection)
+                        {
+                            <button class="btn btn-light disabled" disabled>
+                                <i class="bi bi-plus-circle"></i> Realizar Nueva Solicitud
+                            </button>
+                        }
+                        else
+                        {
+                            <a asp-action="Create" class="btn btn-light">
+                                <i class="bi bi-plus-circle"></i> Realizar Nueva Solicitud
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Partido Destino</th>
+                                    <th>Fecha de Solicitud</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Where(a => a.IsRequester))
+                                {
+                                    <tr>
+                                        <td>@item.RequestedPartyName (@item.RequestedPartyAcronym)</td>
+                                        <td>@item.RequestDate.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            @switch (item.StateAlliance)
+                                            {
+                                                case StateAlliance.Pending:
+                                                    <span class="badge bg-warning">En espera de respuesta</span>
+                                                    break;
+                                                case StateAlliance.Accepted:
+                                                    <span class="badge bg-success">Aceptada</span>
+                                                    break;
+                                                case StateAlliance.Rejected:
+                                                    <span class="badge bg-danger">Rechazada</span>
+                                                    break;
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.StateAlliance == StateAlliance.Pending)
+                                            {
+                                                @if (hasActiveElection)
+                                                {
+                                                    <button class="btn btn-sm btn-outline-danger disabled" disabled>
+                                                        <i class="bi bi-trash"></i> Eliminar
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <a asp-action="Cancel" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i> Eliminar
+                                                    </a>
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                                @if (!Model.Any(a => a.IsRequester))
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center">
+                                            <em>No hay solicitudes enviadas</em>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Alianzas Políticas Vigentes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Partido Aliado</th>
+                                    <th>Fecha de Aceptación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Where(a => a.StateAlliance == StateAlliance.Accepted))
+                                {
+                                    <tr>
+                                        <td>
+                                            @if (item.IsRequester)
+                                            {
+                                                @($"{item.RequestedPartyName} ({item.RequestedPartyAcronym})")
+                                            }
+                                            else
+                                            {
+                                                @($"{item.RequestingPartyName} ({item.RequestingPartyAcronym})")
+                                            }
+                                        </td>
+                                        <td>@(item.ResponseDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                                    </tr>
+                                }
+                                @if (!Model.Any(a => a.StateAlliance == StateAlliance.Accepted))
+                                {
+                                    <tr>
+                                        <td colspan="2" class="text-center">
+                                            <em>No hay alianzas políticas vigentes</em>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

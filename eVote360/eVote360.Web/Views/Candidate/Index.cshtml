@@ -1,0 +1,161 @@
+﻿@model IEnumerable<CandidateViewModel>
+
+@{
+    ViewData["Title"] = "Mantenimiento de Candidatos";
+    var hasActiveElection = ViewBag.HasActiveElection ?? false;
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Mantenimiento de Candidatos</h2>
+            @if (hasActiveElection)
+            {
+                <button class="btn btn-light disabled" disabled>
+                    <i class="bi bi-plus-circle"></i> Crear Nuevo Candidato
+                </button>
+            }
+            else
+            {
+                <a asp-action="Create" class="btn btn-light">
+                    <i class="bi bi-plus-circle"></i> Crear Nuevo Candidato
+                </a>
+            }
+        </div>
+        
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @if (hasActiveElection)
+            {
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    No se pueden realizar modificaciones mientras hay una elección activa.
+                </div>
+            }
+            
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    No hay candidatos registrados para este partido político.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Puesto Electivo</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var candidate in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(candidate.PhotoUrl))
+                                        {
+                                            <img src="@Url.Content($"~/{candidate.PhotoUrl.Replace("\\", "/")}")" alt="Foto de @candidate.FullName" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                                <i class="bi bi-person"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>@candidate.FirstName</td>
+                                    <td>@candidate.LastName</td>
+                                    <td>
+                                        @{
+                                            var positionName = ViewData[$"PositionName_{candidate.Id}"] as string;
+                                        }
+                                        
+                                        @if (string.IsNullOrEmpty(positionName))
+                                        {
+                                            <span class="badge bg-warning text-dark">sin puesto asociado</span>
+                                        }
+                                        else
+                                        {
+                                            @positionName
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (candidate.ActiveState)
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Inactivo</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            @if (hasActiveElection)
+                                            {
+                                                <button class="btn btn-sm btn-outline-primary disabled" disabled>
+                                                    <i class="bi bi-pencil"></i> Editar
+                                                </button>
+                                                @if (candidate.ActiveState)
+                                                {
+                                                    <button class="btn btn-sm btn-outline-danger disabled" disabled>
+                                                        <i class="bi bi-x-circle"></i> Desactivar
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button class="btn class="btn btn-sm btn-outline-success disabled" disabled>
+                                                        <i class="bi bi-check-circle"></i> Activar
+                                                    </button>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@candidate.Id" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil"></i> Editar
+                                                </a>
+                                                @if (candidate.ActiveState)
+                                                {
+                                                    <a asp-action="ChangeStatus" asp-route-id="@candidate.Id" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-x-circle"></i> Desactivar
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a asp-action="ChangeStatus" asp-route-id="@candidate.Id" class="btn btn-sm btn-outline-success">
+                                                        <i class="bi bi-check-circle"></i> Activar
+                                                    </a>
+                                                }
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

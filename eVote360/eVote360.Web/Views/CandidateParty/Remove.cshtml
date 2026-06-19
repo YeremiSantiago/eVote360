@@ -1,0 +1,43 @@
+@using eVote360.Application.ViewModels.CandidateParty
+@model CandidatePartyViewModel
+
+@{
+    ViewData["Title"] = "Desvincular Candidato";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h2 class="mb-0">Confirmación de Desvinculación</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h5>¿Está seguro que desea desvincular este candidato de este puesto electivo?</h5>
+                    </div>
+
+                    <dl class="row mb-4">
+                        <dt class="col-sm-4">Candidato:</dt>
+                        <dd class="col-sm-8">@Model.CandidateName</dd>
+
+                        <dt class="col-sm-4">Puesto Electivo:</dt>
+                        <dd class="col-sm-8">@Model.PositionName</dd>
+                    </dl>
+
+                    <form asp-action="Remove" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-check"></i> Aceptar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

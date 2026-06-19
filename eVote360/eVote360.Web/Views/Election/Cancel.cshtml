@@ -1,0 +1,48 @@
+@model ElectionActionViewModel
+
+@{
+    ViewData["Title"] = "Cancelar Elección";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h1 class="card-title">Cancelar Elección</h1>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h4>¿Está seguro que desea cancelar esta elección?</h4>
+                <hr>
+                <p><strong>Elección:</strong> @Model.Name</p>
+                <p><strong>Fecha:</strong> @Model.Date.ToString("dd/MM/yyyy")</p>
+                <p><strong>Puestos disputados:</strong> @Model.TotalPositions</p>
+            </div>
+
+            <form asp-action="CancelConfirmed" method="post">
+                @Html.AntiForgeryToken()
+                
+                
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="Name" type="hidden" />
+                <input asp-for="Description" type="hidden" />
+                <input asp-for="Date" type="hidden" />
+                <input asp-for="TotalPositions" type="hidden" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="Comment" class="form-label">Motivo de cancelación</label>
+                    <textarea asp-for="Comment" class="form-control" rows="3" placeholder="Ingrese el motivo de la cancelación..." required></textarea>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-x-circle"></i> Cancelar Elección
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

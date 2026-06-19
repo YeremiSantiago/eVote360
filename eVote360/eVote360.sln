@@ -1,0 +1,65 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{9DD5DD88-D28F-4606-9426-31201B89C70D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{B7EE1F4D-6994-4300-8BA1-5E878DE33DDA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Web", "Web", "{2E4FDF75-BE78-439A-9F98-15470576624F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eVote360.Web", "eVote360.Web\eVote360.Web.csproj", "{16C5D49E-8D51-4E0C-9C4F-55AB162AB140}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eVote360.Domain", "eVote360.Domain\eVote360.Domain.csproj", "{B903494D-4641-45C4-BC85-A88C99EEE6D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eVote360.Application", "eVote360.Application\eVote360.Application.csproj", "{91458DD3-6AF4-4F58-B037-20DB0A04D724}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eVote360.Persistence", "eVote360.Persistence\eVote360.Persistence.csproj", "{F81A2817-9550-46A2-89AE-9664CDAD6B20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eVote360.Shared", "eVote360.Shared\eVote360.Shared.csproj", "{8504AB50-2E74-4263-A3A6-078043FCD55D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{16C5D49E-8D51-4E0C-9C4F-55AB162AB140}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16C5D49E-8D51-4E0C-9C4F-55AB162AB140}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16C5D49E-8D51-4E0C-9C4F-55AB162AB140}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16C5D49E-8D51-4E0C-9C4F-55AB162AB140}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B903494D-4641-45C4-BC85-A88C99EEE6D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B903494D-4641-45C4-BC85-A88C99EEE6D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B903494D-4641-45C4-BC85-A88C99EEE6D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B903494D-4641-45C4-BC85-A88C99EEE6D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91458DD3-6AF4-4F58-B037-20DB0A04D724}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91458DD3-6AF4-4F58-B037-20DB0A04D724}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91458DD3-6AF4-4F58-B037-20DB0A04D724}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91458DD3-6AF4-4F58-B037-20DB0A04D724}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F81A2817-9550-46A2-89AE-9664CDAD6B20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F81A2817-9550-46A2-89AE-9664CDAD6B20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F81A2817-9550-46A2-89AE-9664CDAD6B20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F81A2817-9550-46A2-89AE-9664CDAD6B20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8504AB50-2E74-4263-A3A6-078043FCD55D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8504AB50-2E74-4263-A3A6-078043FCD55D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8504AB50-2E74-4263-A3A6-078043FCD55D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8504AB50-2E74-4263-A3A6-078043FCD55D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{2E4FDF75-BE78-439A-9F98-15470576624F} = {B7EE1F4D-6994-4300-8BA1-5E878DE33DDA}
+		{16C5D49E-8D51-4E0C-9C4F-55AB162AB140} = {2E4FDF75-BE78-439A-9F98-15470576624F}
+		{B903494D-4641-45C4-BC85-A88C99EEE6D0} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{91458DD3-6AF4-4F58-B037-20DB0A04D724} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{F81A2817-9550-46A2-89AE-9664CDAD6B20} = {9DD5DD88-D28F-4606-9426-31201B89C70D}
+		{8504AB50-2E74-4263-A3A6-078043FCD55D} = {9DD5DD88-D28F-4606-9426-31201B89C70D}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1451215E-D441-424A-B3D9-830FFCDA5E9C}
+	EndGlobalSection
+EndGlobal

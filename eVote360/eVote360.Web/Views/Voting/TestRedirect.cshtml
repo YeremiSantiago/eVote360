@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Prueba de Redirección";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>Prueba de Redirección</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Voting" asp-action="TestRedirectPost" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Campo de prueba</label>
+                            <input type="text" name="testField" class="form-control" />
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Probar Redirección</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

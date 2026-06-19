@@ -1,0 +1,94 @@
+﻿@using eVote360.Application.ViewModels.CandidateParty
+@model IEnumerable<CandidatePartyViewModel>
+
+@{
+    ViewData["Title"] = "Asignaciones de Candidatos";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Asignaciones de Candidatos a Puestos</h2>
+            @if (ViewBag.CanModify ?? true)
+            {
+                <a asp-action="Create" class="btn btn-light">
+                    <i class="bi bi-plus-circle"></i> Nueva Asignación
+                </a>
+            }
+        </div>
+        
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    No hay asignaciones de candidatos a puestos registradas.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Candidato</th>
+                                <th>Partido</th>
+                                <th>Puesto</th>
+                                <th>Estado</th>
+                                @if (ViewBag.CanModify ?? true)
+                                {
+                                    <th class="text-center">Acciones</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var assignment in Model)
+                            {
+                                <tr>
+                                    <td>@assignment.CandidateName</td>
+                                    <td>@assignment.PartyName</td>
+                                    <td>@(string.IsNullOrWhiteSpace(assignment.PositionName) ? "Sin puesto asignado" : assignment.PositionName)</td>
+                                    <td>
+                                        @if (assignment.ActiveState)
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Inactivo</span>
+                                        }
+                                    </td>
+                                    @if (ViewBag.CanModify ?? true)
+                                    {
+                                        <td class="text-center">
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="Remove" asp-route-id="@assignment.Id" class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i> Desvincular
+                                                </a>
+                                            </div>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

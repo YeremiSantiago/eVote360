@@ -1,0 +1,97 @@
+﻿@model ElectionViewModel
+
+@{
+    ViewData["Title"] = "Detalles de Elección";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="card-title">Detalles de Elección</h1>
+                <a asp-action="Index" class="btn btn-light">
+                    <i class="bi bi-arrow-left"></i> Volver a la lista
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <dl class="row">
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Date)</dt>
+                        <dd class="col-sm-9">@Model.Date.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.StateElection)</dt>
+                        <dd class="col-sm-9">
+                            @{
+                                var badgeClass = "bg-secondary";
+                                switch (Model.StateElection)
+                                {
+                                    case eVote360.Domain.Common.Enums.StateElection.Pending:
+                                        badgeClass = "bg-warning";
+                                        break;
+                                    case eVote360.Domain.Common.Enums.StateElection.Inprogress:
+                                        badgeClass = "bg-primary";
+                                        break;
+                                    case eVote360.Domain.Common.Enums.StateElection.Completed:
+                                        badgeClass = "bg-success";
+                                        break;
+                                    case eVote360.Domain.Common.Enums.StateElection.Canceled:
+                                        badgeClass = "bg-danger";
+                                        break;
+                                }
+                            }
+                            <span class="badge @badgeClass">@Model.StateElection.ToString()</span>
+                        </dd>
+
+                        <dt class="col-sm-3">Total de Votos</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.TotalVotes)</dd>
+
+                        <dt class="col-sm-3">Total de Votantes</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.TotalVoters)</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h3>Acciones</h3>
+                <div class="btn-group">
+                    @if (Model.StateElection == eVote360.Domain.Common.Enums.StateElection.Pending)
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                            <i class="bi bi-pencil-fill"></i> Editar
+                        </a>
+                        <a asp-action="ManagePositions" asp-route-id="@Model.Id" class="btn btn-info">
+                            <i class="bi bi-gear-fill"></i> Gestionar Puestos
+                        </a>
+                        <a asp-action="Start" asp-route-id="@Model.Id" class="btn btn-success">
+                            <i class="bi bi-play-fill"></i> Iniciar
+                        </a>
+                    }
+                    else if (Model.StateElection == eVote360.Domain.Common.Enums.StateElection.Inprogress)
+                    {
+                        <a asp-action="Complete" asp-route-id="@Model.Id" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Completar
+                        </a>
+                        <a asp-action="Cancel" asp-route-id="@Model.Id" class="btn btn-danger">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    }
+
+                    @if (Model.StateElection == eVote360.Domain.Common.Enums.StateElection.Completed)
+                    {
+                        <a asp-action="Results" asp-route-id="@Model.Id" class="btn btn-primary">
+                            <i class="bi bi-bar-chart-fill"></i> Ver Resultados
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

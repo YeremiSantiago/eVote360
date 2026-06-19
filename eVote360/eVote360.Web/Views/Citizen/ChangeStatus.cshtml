@@ -1,0 +1,78 @@
+﻿@model CitizenViewModel
+
+@{
+    ViewData["Title"] = ViewBag.IsActivating ? "Activar Ciudadano" : "Desactivar Ciudadano";
+    var headerClass = ViewBag.IsActivating ? "bg-success" : "bg-danger";
+    var buttonClass = ViewBag.IsActivating ? "btn-success" : "btn-danger";
+    var icon = ViewBag.IsActivating ? "bi-check-circle" : "bi-x-circle";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header @headerClass text-white">
+            <h1 class="card-title">
+                <i class="bi @icon"></i>
+                @(ViewBag.IsActivating ? "Activar" : "Desactivar") Ciudadano
+            </h1>
+        </div>
+        <div class="card-body">
+            <div class="alert @(ViewBag.IsActivating ? "alert-success" : "alert-danger")">
+                <h4 class="alert-heading">¡Confirmación!</h4>
+                <p>
+                    @if (ViewBag.IsActivating)
+                    {
+                        <span>¿Está seguro que desea activar este ciudadano?</span>
+                    }
+                    else
+                    {
+                        <span>¿Está seguro que desea desactivar este ciudadano?</span>
+                    }
+                </p>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    Detalles del ciudadano
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Nombre Completo:</dt>
+                        <dd class="col-sm-9">@Model.FullName</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email):</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IdCard):</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.IdCard)</dd>
+
+                        <dt class="col-sm-3">Estado actual:</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.ActiveState)
+                            {
+                                <span class="badge bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactivo</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="ChangeStatus" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" name="activeState" value="@ViewBag.IsActivating.ToString().ToLower()" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-lg"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn @buttonClass">
+                        <i class="bi @icon"></i> Confirmar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

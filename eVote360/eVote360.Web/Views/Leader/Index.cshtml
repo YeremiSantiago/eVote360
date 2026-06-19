@@ -1,0 +1,118 @@
+﻿@model LeaderDashboardViewModel
+
+@{
+    ViewData["Title"] = "Panel de Dirigente";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Bienvenido al Panel de Dirigente</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-4">
+                            @if (!string.IsNullOrEmpty(Model.PartyLogo))
+                            {
+                                <img src="@Model.PartyLogo" alt="Logo del partido" class="img-fluid mb-3" style="max-height: 150px;">
+                            }
+                            else
+                            {
+                                <div class="bg-light d-flex align-items-center justify-content-center mb-3" style="height: 150px;">
+                                    <span class="text-muted">Sin logo</span>
+                                </div>
+                            }
+                            <h3>@Model.PartyName <span class="badge bg-secondary">@Model.PartyAcronym</span></h3>
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="border-bottom pb-2 mb-4">Indicadores del Partido</h4>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-success text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Candidatos Activos</h5>
+                                            <p class="card-text display-4">@Model.ActiveCandidates</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-danger text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Candidatos Inactivos</h5>
+                                            <p class="card-text display-4">@Model.InactiveCandidates</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card bg-info text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Alianzas Políticas</h5>
+                                            <p class="card-text display-4">@Model.TotalAlliances</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card bg-warning text-dark">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Solicitudes Pendientes</h5>
+                                            <p class="card-text display-4">@Model.PendingAllianceRequests</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card bg-primary text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Candidatos con Puesto</h5>
+                                            <p class="card-text display-4">@Model.CandidatesWithPositions</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-body text-center">
+                            <i class="bi bi-people-fill text-primary mb-3" style="font-size: 3rem;"></i>
+                            <h4>Candidatos</h4>
+                            <p class="text-muted">Gestiona los candidatos de tu partido político</p>
+                            <a asp-controller="Candidate" asp-action="Index" class="btn btn-primary">Ir a Candidatos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-body text-center">
+                            <i class="bi bi-person-check-fill text-success mb-3" style="font-size: 3rem;"></i>
+                            <h4>Asignar Candidatos</h4>
+                            <p class="text-muted">Asigna candidatos a puestos electivos</p>
+                            <a asp-controller="CandidateParty" asp-action="Index" class="btn btn-success">Ir a Asignaciones</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-body text-center">
+                            <i class="bi bi-link-45deg text-info mb-3" style="font-size: 3rem;"></i>
+                            <h4>Alianzas Políticas</h4>
+                            <p class="text-muted">Gestiona las alianzas políticas de tu partido</p>
+                            <a asp-controller="AllianceRequest" asp-action="Index" class="btn btn-info">Ir a Alianzas</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
